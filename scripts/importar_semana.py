@@ -24,6 +24,37 @@ def abrir_entrada(env, priv):
     return json.loads(AESGCM(chave).decrypt(b64d(env["iv"]), b64d(env["dados"]), None).decode("utf-8"))
 
 
+HORA = r"\d{1,2}h(?:\d{2})?"
+
+
+def sem_horarios(texto, colunistas):
+    """Tira horário de trabalho de pessoas (controle interno) e o A CONFIRMAR de colunistas.
+    Horário de jogo/evento no começo da linha ou depois de 'às' fica."""
+    out = []
+    for l in texto.split("\n"):
+        if any(c in l for c in colunistas) and re.search(r"não consta na escala|trabalha hoje", l) and l.lstrip().startswith("•"):
+            continue
+        m = re.match(rf"^({HORA})-{HORA}: (.*)$", l)
+        if m:
+            l = ("Manhã/Tarde: " if int(re.match(r"\d+", m.group(1)).group()) < 12 else "Tarde/Noite: ") + m.group(2)
+        l = re.sub(rf"\s?\({HORA}-{HORA}(?:; ([^)]*))?\)", lambda x: f" ({x.group(1)})" if x.group(1) else "", l)
+        l = re.sub(rf"(?<=[a-zà-ú)]) {HORA}-{HORA}(?=[;,.)\s]|$)", "", l)
+        l = re.sub(rf"\((frila|texto|redes|redes/canais), {HORA}(?:-{HORA})?\)", r"(\1)", l)
+        l = re.sub(rf"\((frila), {HORA}, ", r"(\1, ", l)
+        l = re.sub(rf"\s?\(até {HORA}\)", "", l)
+        l = re.sub(rf" a partir das {HORA}", "", l)
+        for t in (" (horários A CONFIRMAR)", " (horário A CONFIRMAR)", " (turnos A CONFIRMAR)"):
+            l = l.replace(t, "")
+        for c in colunistas:
+            l = l.replace(f"{c} (A CONFIRMAR)", c)
+            l = re.sub(rf"\d+\) {re.escape(c)}[^?]*\? ?", "", l)
+        if re.match(r"^\d+\) ", l):   # renumera a linha de pendências
+            n = iter(range(1, 100))
+            l = re.sub(r"\b\d+\) ", lambda _: f"{next(n)}) ", l)
+        out.append(l)
+    return "\n".join(out)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     entradas = sorted(glob.glob(os.path.join(RAIZ, "entrada", "*.json")))
@@ -44,6 +75,9 @@ def main():
     pacotes = [abrir_entrada(json.load(open(e, encoding="utf-8")), priv) for e in entradas]
     semanas = [p for p in pacotes if "dias" in p]
     trocas = [t for p in pacotes if "trocas" in p for t in p["trocas"]]
+    remover = [d for p in pacotes for d in p.get("remover", [])]
+    limpar = [d for p in pacotes for d in p.get("limpar", [])]
+    colunistas = [c for p in pacotes for c in p.get("colunistas", [])]
 
     caminho = os.path.join(RAIZ, "data.js")
     sal, it = os.urandom(16), 600000
@@ -74,6 +108,14 @@ def main():
             if d in dias and t["de"] in dias[d]:
                 dias[d] = dias[d].replace(t["de"], t["para"]); feitas += 1
         print(f"troca em {feitas} dia(s): {t['de'][:50]!r}")
+    for d in limpar:
+        if d in dias:
+            antes = dias[d]
+            dias[d] = sem_horarios(antes, colunistas)
+            print(f"limpeza em {d}: {'alterado' if antes != dias[d] else 'nada a mudar'}")
+    for d in remover:
+        if dias.pop(d, None) is not None:
+            print(f"dia removido: {d}")
     novo["geradoEm"] = datetime.now(BRT).strftime("%Y-%m-%dT%H:%M")
     chave = hashlib.pbkdf2_hmac("sha256", senha.encode(), sal, it, 32)
     iv = os.urandom(12)

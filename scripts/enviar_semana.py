@@ -27,7 +27,9 @@ def ler_pessoas(caminho):
 
 
 def main():
-    if sys.argv[1] == "--trocas":
+    if sys.argv[1] == "--ops":   # {"remover": [dias], "limpar": [dias], "colunistas": [nomes]}
+        pacote, dias = json.load(open(sys.argv[2], encoding="utf-8")), {}
+    elif sys.argv[1] == "--trocas":
         trocas = json.load(open(sys.argv[2], encoding="utf-8"))
         assert all(t.get("de") and "para" in t for t in trocas), "cada troca precisa de 'de' e 'para'"
         pacote, dias = {"trocas": trocas}, {}
@@ -48,7 +50,9 @@ def main():
     destino = os.path.join(RAIZ, "entrada", f"semana-{datetime.now():%Y%m%d-%H%M%S}.json")
     json.dump({"v": 1, "alg": "X25519-HKDF-SHA256-AESGCM", "epk": b64(epk), "iv": b64(iv), "dados": b64(corpo)},
               open(destino, "w", encoding="utf-8"))
-    if "trocas" in pacote:
+    if "trocas" not in pacote and "dias" not in pacote:
+        print(f"{destino} | operações: {sorted(pacote)}")
+    elif "trocas" in pacote:
         print(f"{destino} | {len(pacote['trocas'])} troca(s)")
     else:
         print(f"{destino} | {len(dias)} dias ({min(dias)} a {max(dias)}) | {len(pacote['pessoas'])} pessoas")
