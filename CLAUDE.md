@@ -20,15 +20,18 @@ Nomes e textos só existem cifrados (`data.js`, `entrada/`, `pedidos/`, `propost
 5. **Testar a página** com uma senha de teste (as abas abrem, as seções aparecem na ordem, sem erros).
 6. **Publicar** com `python scripts/enviar_semana.py textos.json pessoas.txt` e push de `entrada/`.
    O Action "Publicar semana" gera o `data.js` (segredos da chave privada e da senha). Conferir que o Action terminou com sucesso.
-7. **Ajustes pontuais depois de publicado** (uma frase, um nome): usar `--trocas`, que troca só o trecho exato e preserva
+7. **Operações sem reescrever a semana:** `--ops` com `remover` (tirar dias), `limpar` (tirar horários de pessoas e A CONFIRMAR de colunistas, por regra) e `colunistas` (nomes).
+8. **Ajustes pontuais depois de publicado** (uma frase, um nome): usar `--trocas`, que troca só o trecho exato e preserva
    as correções feitas pela página. Antes, olhar no `git log` se há pedido ou proposta pendente de algum dia; não mexer nesse dia.
 
 ## Regras de conteúdo (além da skill editor-de-pauta-uol)
 
 - Nunca inventar disponibilidade, horário, função nem nome. Nome sem sobrenome ou ambíguo vira A CONFIRMAR, sem dedução.
+- **Nunca escrever o horário de trabalho das pessoas na pauta** (é controle interno). Turnos viram Abertura/Meio/Fechamento ou Manhã/Tarde e Tarde/Noite. Horários de jogos e eventos continuam.
+- **Colunistas não entram na escala e trabalham sempre que citados.** Não marcar "fora da escala" nem A CONFIRMAR, e não perguntar.
 - Não escrever na pauta o motivo de folga ou afastamento (saúde, por exemplo). Basta "de folga" ou "de férias".
 - Pessoa listada com horário e também em FOLGAS: tratar como folga e perguntar ao editor se pesar no dia.
-- Frila sem horário: padrão abre 8h-16h, fecha 16h-00h. Sem nem isso: FUNÇÃO/HORÁRIO DO FRILA A CONFIRMAR.
+- Frila sem horário: considerar abre 8h-16h e fecha 16h-00h só para alocar (não escrever). Sem função: FUNÇÃO DO FRILA A CONFIRMAR.
 - Fim de semana: sem Evento do Dia com equipe dedicada, salvo jogo dos grupos 1 e 2, final, ou decisão do editor.
 - Dia sem clube dos grupos 1 a 3: propor (não impor) o evento do dia e perguntar.
 - Conferir conflitos de horário: tarefa antes do início do turno, evento depois do fim, a mesma pessoa em duas coisas simultâneas.
