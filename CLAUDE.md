@@ -16,7 +16,7 @@ Nomes e textos só existem cifrados (`data.js`, `entrada/`, `pedidos/`, `propost
    - Ao receber a resposta, confirmar em poucas linhas o que ficou decidido e já emendar a próxima pergunta.
    - Se a resposta do editor tiver uma conta que não fecha (duas pessoas no mesmo jogo, um jogo sem ninguém), apontar antes de seguir.
 4. **Validar a escala:** todo nome com tarefa precisa estar na escala daquele dia, no horário. Quem não está entra só com
-   "fora da escala", "A CONFIRMAR" ou "por orientação do editor", e com alerta no topo do dia.
+   "fora da escala", "A CONFIRMAR" ou "por orientação do editor", e com alerta no topo do dia. Exceção: colunistas.
 5. **Testar a página** com uma senha de teste (as abas abrem, as seções aparecem na ordem, sem erros).
 6. **Publicar** com `python scripts/enviar_semana.py textos.json pessoas.txt` e push de `entrada/`.
    O Action "Publicar semana" gera o `data.js` (segredos da chave privada e da senha). Conferir que o Action terminou com sucesso.
