@@ -1,5 +1,9 @@
 # Pauta da Semana: processo de trabalho
 
+> **A partir de dezembro/2026 a pauta é publicada só no artefato "Pauta da Semana" do claude.ai** (página com banco próprio:
+> coleção `dias`, um documento por data com o campo `texto`, e o documento `config/semana` com `datas`, `pessoas` e `geradoEm`).
+> Publicar = gravar esses documentos com a ferramenta de banco do artefato. A página do GitHub abaixo sai do ar no fim da semana de 30/11 a 7/12.
+
 Este repositório publica a pauta diária da editoria de esporte numa página cifrada (GitHub Pages).
 O repositório é **público**: nada legível entra aqui. Sem nomes da equipe, sem textos de pauta, sem a planilha.
 Nomes e textos só existem cifrados (`data.js`, `entrada/`, `pedidos/`, `propostas/`) ou fora do repositório.
