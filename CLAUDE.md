@@ -39,6 +39,7 @@ Nomes e textos só existem cifrados (`data.js`, `entrada/`, `pedidos/`, `propost
 - Fim de semana: sem Evento do Dia com equipe dedicada, salvo jogo dos grupos 1 e 2, final, ou decisão do editor.
 - Dia sem clube dos grupos 1 a 3: propor (não impor) o evento do dia e perguntar.
 - Conferir conflitos de horário: tarefa antes do início do turno, evento depois do fim, a mesma pessoa em duas coisas simultâneas.
+- **Quem está in loco nunca faz saída de campo.** Saída de campo (e coletiva pela transmissão) é sempre da redação. In loco fica com relato, zona mista e bastidor.
 - Orientação do editor vence a regra da skill. Registrar o critério como "decisão editorial".
 - Não usar dois-pontos no horário que abre o evento do dia (ex.: "10h - Abertura da venda"), para a página destacá-lo.
 
