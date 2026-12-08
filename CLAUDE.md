@@ -1,9 +1,7 @@
-# Pauta da Semana: processo de trabalho
+# Pauta: processo de trabalho
 
 > **"A grande planilha"** (apelido: **AGP**) é o artefato da redação no claude.ai (o editor passa o link no chat), com escala, frilas, pedidos e a aba Pauta; a pauta de cada dia fica em `pauta/AAAA-MM-DD` (campos `data`, `texto`, `textoEm`, `textoOrigem`; preservar os demais, como `passagem`).
-> **A partir de dezembro/2026 a pauta é publicada nos artefatos do claude.ai, não mais no GitHub.** **Período de testes (até o editor avisar que terminou): publicar sempre nos dois, na AGP e no artefato "Pauta da Semana"; correção feita num deve ser repetida no outro.** Artefato "Pauta da Semana" (página com banco próprio:
-> coleção `dias`, um documento por data com o campo `texto`, e o documento `config/semana` com `datas`, `pessoas` e `geradoEm`).
-> Publicar = gravar esses documentos com a ferramenta de banco do artefato. A página do GitHub abaixo sai do ar no fim da semana de 30/11 a 7/12.
+> **A partir de dezembro/2026 a pauta é publicada só na AGP, no claude.ai.** O período de testes terminou em 8/12/2026: o artefato "Pauta da Semana" foi aposentado, não publique mais nele. Publicar = gravar `pauta/AAAA-MM-DD` com a ferramenta de banco do artefato. A página do GitHub abaixo saiu do ar.
 
 Este repositório publica a pauta diária da editoria de esporte numa página cifrada (GitHub Pages).
 O repositório é **público**: nada legível entra aqui. Sem nomes da equipe, sem textos de pauta, sem a planilha.
